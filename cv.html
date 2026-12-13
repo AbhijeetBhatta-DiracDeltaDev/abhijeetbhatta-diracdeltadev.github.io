@@ -42,15 +42,75 @@
       </a>
     </div>
 
-    <iframe
-      src="assets/cv/Abhijeet_Bhatta_CV.pdf"
-      width="100%"
-      height="1100"
-      style="border: 1px solid #ddd; border-radius: 8px;"
-      title="Academic CV">
-    </iframe>
+    <div class="cv-pdf-viewer">
+      <div id="pdf-pages" class="pdf-pages">
+        <p class="pdf-loading">Loading curriculum vitae...</p>
+      </div>
+    </div>
 
   </main>
   <footer class="site-footer"><div class="section-shell footer-inner"><a class="wordmark" href="index.html">AB<span>.</span></a><p>Academic portfolio</p><a href="#main" class="back-top">Back to top ↑</a></div></footer>
+
+  <!-- PDF.js library -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+
+  <!-- Render CV PDF -->
+  <script>
+    const pdfUrl = "assets/cv/Abhijeet_Bhatta_CV.pdf";
+
+    pdfjsLib.GlobalWorkerOptions.workerSrc =
+      "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+
+    async function renderCV() {
+      const container = document.getElementById("pdf-pages");
+
+      try {
+        const pdf = await pdfjsLib.getDocument(pdfUrl).promise;
+
+        container.innerHTML = "";
+
+        for (let pageNumber = 1; pageNumber <= pdf.numPages; pageNumber++) {
+          const page = await pdf.getPage(pageNumber);
+
+          const pageContainer = document.createElement("div");
+          pageContainer.className = "pdf-page";
+
+          const canvas = document.createElement("canvas");
+          pageContainer.appendChild(canvas);
+          container.appendChild(pageContainer);
+
+          const originalViewport = page.getViewport({ scale: 1 });
+
+          const availableWidth = container.clientWidth;
+          const scale = availableWidth / originalViewport.width;
+
+          const viewport = page.getViewport({ scale });
+
+          const pixelRatio = window.devicePixelRatio || 1;
+
+          canvas.width = Math.floor(viewport.width * pixelRatio);
+          canvas.height = Math.floor(viewport.height * pixelRatio);
+
+          const context = canvas.getContext("2d");
+
+          await page.render({
+            canvasContext: context,
+            viewport: viewport,
+            transform: [pixelRatio, 0, 0, pixelRatio, 0, 0]
+          }).promise;
+        }
+
+      } catch (error) {
+        console.error("CV rendering error:", error);
+
+        container.innerHTML =
+          '<p class="pdf-loading">Unable to display the CV. ' +
+          '<a href="' + pdfUrl + '">Open the original PDF here.</a></p>';
+      }
+    }
+
+    renderCV();
+  </script>
+
 </body>
 </html>
