@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261218-3">
   <script defer src="assets/js/site-config.js"></script>
   <script defer src="assets/js/main.js"></script>
 </head>
@@ -96,7 +96,7 @@
             <p class="section-label">Research</p>
             <h2 class="section-title">Current &amp; recent work</h2>
           </div>
-          <p class="section-description">Selected research carried out at IISc, including my current work and M.Tech project.</p>
+          <p class="section-description">Selected current research and manuscripts in preparation.</p>
         </div>
 
         <article class="research-row">
@@ -105,7 +105,7 @@
             <div class="image-placeholder" hidden><span>Research image</span></div>
           </div>
           <div class="research-copy">
-            <div class="item-meta"><span class="status-dot"></span> Current research <span class="meta-divider">·</span> July 2026–Present</div>
+            <div class="item-meta"><span class="status-dot"></span> Current research <span class="meta-divider">·</span> July 2026–Present <span class="manuscript-tag">Drafting manuscript</span></div>
             <h3>Equivalence of generalized parity-check codes and stabilizer codes, and distance bounds</h3>
             <p class="item-affiliation">Research Assistant · Codes and Signal Design Lab, IISc</p>
             <ul>
@@ -119,18 +119,19 @@
 
         <article class="research-row">
           <div class="image-block">
-            <img src="assets/images/resonator-acdm.png" alt="Thumbnail for adaptive resonator-characterisation project" onerror="this.hidden=true; this.nextElementSibling.hidden=false;">
-            <div class="image-placeholder" hidden><span>Research image</span></div>
+            <img src="assets/images/resonator-manuscript.png" alt="Adaptive angular sampling and Lorentzian response from the resonator-characterisation manuscript" onerror="this.hidden=true; this.nextElementSibling.hidden=false;">
+            <div class="image-placeholder" hidden><span>Manuscript figure</span></div>
           </div>
           <div class="research-copy">
-            <div class="item-meta">M.Tech final project <span class="meta-divider">·</span> November 2025–April 2026</div>
+            <div class="item-meta">Manuscript in preparation <span class="meta-divider">·</span> <span class="manuscript-tag">Drafting manuscript</span></div>
             <h3>Efficient characterization algorithm of resonator Lorentzian under low-SNR regime</h3>
-            <p class="item-affiliation">Under the supervision of Prof. Baladitya Suri</p>
+            <p class="item-affiliation">Iterative circle-dissection approach to adaptive resonator characterization</p>
             <ul>
-              <li>Developed the Adaptive Circle Dissection Method (ACDM), a geometry-driven adaptive spectroscopy algorithm that uses the circular structure of complex resonator responses.</li>
-              <li>Designed an iterative frequency-selection scheme for narrow resonances and severely ill-conditioned initial fits.</li>
-              <li>Demonstrated 2–3 orders-of-magnitude improvement in fitting accuracy over conventional least-squares methods at SNR ≈ 7.</li>
-              <li>Validated the method on superconducting hardware across a −75 to −125 dBm power sweep; developed Fourier-domain and Savitzky–Golay filtering methods for background removal and noise suppression.</li>
+              <li>Develops an iterative, closed-loop acquisition and fitting strategy that exploits the circular geometry of the complex resonator response to choose measurement frequencies adaptively.</li>
+              <li>Uses a coarse initial sweep followed by repeated angular dissection of the estimated resonance circle; each iteration adds measurements at frequencies corresponding to uniformly spaced points on the circle.</li>
+              <li>Evaluates robustness over SNR values of 1–15 and initial sampling intervals of 1–8 linewidths, across a 4 GHz search span, with an initial linewidth estimate deliberately set three orders of magnitude from the true value.</li>
+              <li>Assesses convergence over 1,000 Monte Carlo trials for each setting, using an exponential RMSE decay rate or final relative RMSE below 5% as the convergence criterion. The manuscript reports approximately 60% convergence for SNR 5–7, with converged fits below 5% RMSE.</li>
+              <li>Reports post-convergence frequency errors of order 10⁻²% and studies the SNR dependence of linewidth and amplitude errors; the manuscript also outlines an experimental demonstration on superconducting-qubit hardware.</li>
             </ul>
           </div>
         </article>
@@ -142,7 +143,7 @@
             <p class="section-label">Selected academic work</p>
             <h2 class="section-title">Past projects</h2>
           </div>
-          <p class="section-description">Course projects and term papers from my postgraduate studies.</p>
+          <p class="section-description">Selected postgraduate projects, including my M.Tech thesis.</p>
         </div>
 
         <article class="project-row">
@@ -183,6 +184,27 @@
             <div class="project-links">
               <a class="text-action" href="assets/reports/lattice-schwinger-model.pdf" target="_blank" rel="noopener">Read project report <span aria-hidden="true">↗</span></a>
               <a class="text-action" id="schwinger-github-link" href="#" target="_blank" rel="noopener noreferrer" hidden>GitHub repository <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-row">
+          <div class="image-block">
+            <img src="assets/images/resonator-acdm.png" alt="Thumbnail for the M.Tech thesis on automated superconducting-qubit characterization" onerror="this.hidden=true; this.nextElementSibling.hidden=false;">
+            <div class="image-placeholder" hidden><span>Thesis image</span></div>
+          </div>
+          <div class="project-copy">
+            <div class="item-meta">M.Tech thesis <span class="meta-divider">·</span> November 2025–April 2026</div>
+            <h3>Automated characterisation and calibration software tool for superconducting qubits</h3>
+            <p class="item-affiliation">Under the supervision of Prof. Baladitya Suri · IISc Bengaluru</p>
+            <ul>
+              <li>Developed the Adaptive Circle Dissection Method (ACDM), a geometry-driven adaptive spectroscopy algorithm that uses the circular structure of complex resonator responses.</li>
+              <li>Designed an iterative frequency-selection scheme for narrow resonances and severely ill-conditioned initial fits.</li>
+              <li>Demonstrated 2–3 orders-of-magnitude improvement in fitting accuracy over conventional least-squares methods at SNR ≈ 7.</li>
+              <li>Validated the method on superconducting hardware across a −75 to −125 dBm power sweep; developed Fourier-domain and Savitzky–Golay filtering methods for background removal and noise suppression.</li>
+            </ul>
+            <div class="project-links">
+              <a class="text-action" href="assets/reports/mtech-thesis.pdf" target="_blank" rel="noopener">Read M.Tech thesis <span aria-hidden="true">↗</span></a>
             </div>
           </div>
         </article>
