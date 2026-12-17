@@ -1,0 +1,7 @@
+Upload your image files into this folder using these exact names:
+profile.jpg
+gcpc-stabilizer.jpg
+resonator-acdm.jpg
+mbqc-project.jpg
+schwinger-model.jpg
+See the main README.md for descriptions and recommended dimensions.

@@ -1,0 +1,4 @@
+Upload the report PDFs into this folder using these exact names:
+measurement-based-quantum-computing.pdf
+lattice-schwinger-model.pdf
+See the main README.md for details.
