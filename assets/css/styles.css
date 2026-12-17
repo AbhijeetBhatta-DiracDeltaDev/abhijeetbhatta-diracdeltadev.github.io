@@ -472,9 +472,9 @@ html[data-theme="dark"] .theme-icon-moon { display: block; }
   width: min(100%, 250px);
   aspect-ratio: 1 / 1;
   margin: 0 auto;
-  border: 5px solid var(--surface);
+  border: 2px solid var(--surface);
   outline: 1px solid var(--line);
-  border-radius: 3px;
+  border-radius: 2px;
   box-shadow: var(--shadow);
 }
 .profile-photo { object-fit: cover; object-position: center 30%; }
@@ -636,28 +636,22 @@ html[data-theme="dark"] .theme-icon-moon { display: block; }
   .standalone-cv-pages { gap: 14px; }
 }
 
-/* ==========================================
-   RESEARCH / PROJECT ROWS — responsive layout
-   ========================================== */
+/* =====================================
+   FINAL RESEARCH THUMBNAIL FIX
+   ===================================== */
 
-/*
-   Keep the image substantial without allowing it to consume
-   the text column. Both grid tracks may shrink when needed.
-*/
+/* Larger, consistently aligned image column */
 .research-row,
 .project-row {
-  width: 100%;
-  max-width: 100%;
-  min-width: 0;
-  grid-template-columns: minmax(0, 0.38fr) minmax(0, 0.62fr);
-  gap: clamp(20px, 2.6vw, 36px);
+  grid-template-columns: minmax(280px, 320px) minmax(0, 1fr);
+  gap: 36px;
   align-items: start;
 }
 
+/* Consistent thumbnail dimensions */
 .image-block {
   width: 100%;
-  max-width: 320px;
-  min-width: 0;
+  max-width: none;
   aspect-ratio: 4 / 3;
   height: auto;
   overflow: hidden;
@@ -667,43 +661,32 @@ html[data-theme="dark"] .theme-icon-moon { display: block; }
   background: var(--surface-soft);
 }
 
+/* Show the COMPLETE image */
 .image-block img {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: contain !important;
   object-position: center;
 }
 
+/* Avoid text forcing the image column out of alignment */
 .research-copy,
 .project-copy {
   min-width: 0;
-  max-width: 100%;
+  overflow-wrap: anywhere;
 }
 
-.research-copy h3,
-.project-copy h3,
-.research-copy li,
-.project-copy li {
-  min-width: 0;
-  overflow-wrap: break-word;
-  word-wrap: break-word;
-}
-
-/* Tablet: retain two columns, but give text priority. */
+/* Tablet */
 @media (max-width: 980px) and (min-width: 761px) {
   .research-row,
   .project-row {
-    grid-template-columns: minmax(0, 0.34fr) minmax(0, 0.66fr);
-    gap: 22px;
-  }
-
-  .image-block {
-    max-width: 280px;
+    grid-template-columns: minmax(230px, 280px) minmax(0, 1fr);
+    gap: 24px;
   }
 }
 
-/* Mobile: stack image and description. */
+/* Mobile */
 @media (max-width: 760px) {
   .research-row,
   .project-row {
@@ -718,6 +701,7 @@ html[data-theme="dark"] .theme-icon-moon { display: block; }
   }
 }
 
+/* Small mobile screens */
 @media (max-width: 540px) {
   .research-row,
   .project-row {
