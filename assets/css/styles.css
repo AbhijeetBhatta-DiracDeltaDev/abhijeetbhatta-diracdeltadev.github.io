@@ -712,3 +712,33 @@ html[data-theme="dark"] .theme-icon-moon { display: block; }
     aspect-ratio: 16 / 9;
   }
 }
+
+
+/* Mobile sidebar: make divider rules span the full profile card.
+   The sidebar is a two-column grid at this breakpoint, so unplaced
+   divider elements otherwise land in only the second column. */
+@media (max-width: 760px) {
+  .profile-sidebar > .sidebar-rule {
+    grid-column: 1 / -1;
+    width: 100%;
+    margin: 20px 0 16px;
+  }
+
+  .profile-sidebar > .profile-photo-wrap {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    align-self: start;
+  }
+
+  .profile-sidebar > .profile-intro {
+    grid-column: 2;
+    grid-row: 1;
+    min-width: 0;
+  }
+
+  .profile-sidebar > .sidebar-section,
+  .profile-sidebar > .sidebar-footnote {
+    grid-column: 1 / -1;
+    min-width: 0;
+  }
+}
