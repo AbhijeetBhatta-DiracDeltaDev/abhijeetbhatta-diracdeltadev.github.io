@@ -437,143 +437,143 @@ html[data-theme="dark"] .theme-icon-moon { display: block; }
   .main-content { padding: 0; }
 }
 
+
 /* ==========================================
-   PORTFOLIO REFINEMENTS
+   PROFILE SIDEBAR — refined academic profile
    ========================================== */
-
-/* 1. Independent scrolling profile sidebar */
-
-@media (min-width: 761px) {
-  .profile-sidebar {
-    position: sticky;
-    top: 18px;
-
-    max-height: calc(100vh - 36px);
-    overflow-y: auto;
-    overscroll-behavior: contain;
-
-    padding: 24px 10px 24px 0;
-
-    scrollbar-width: thin;
-    scrollbar-color: var(--line) transparent;
-  }
-
-  .profile-sidebar::-webkit-scrollbar {
-    width: 6px;
-  }
-
-  .profile-sidebar::-webkit-scrollbar-thumb {
-    background: var(--line);
-    border-radius: 10px;
-  }
+.profile-sidebar {
+  position: sticky;
+  top: 18px;
+  max-height: calc(100vh - 36px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+  padding: 22px 14px 24px 0;
+}
+.profile-sidebar::-webkit-scrollbar { width: 5px; }
+.profile-sidebar::-webkit-scrollbar-thumb {
+  background: var(--line);
+  border-radius: 99px;
 }
 
-/* 2. Larger research and project thumbnails */
-
-.research-row,
-.project-row {
-  grid-template-columns: minmax(280px, 34%) minmax(0, 1fr);
-  gap: clamp(26px, 3vw, 44px);
+/* A quiet panel gives the profile a distinct visual identity. */
+.profile-sidebar::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 -14px 0 -22px;
+  border-radius: 4px;
+  background: linear-gradient(155deg, var(--surface-soft), var(--page) 58%);
+  border: 1px solid var(--line);
+  opacity: .78;
 }
-
-.image-block {
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  background: var(--surface);
-  overflow: hidden;
+.profile-photo-wrap {
+  width: min(100%, 250px);
+  aspect-ratio: 1 / 1;
+  margin: 0 auto;
+  border: 5px solid var(--surface);
+  outline: 1px solid var(--line);
+  border-radius: 3px;
+  box-shadow: var(--shadow);
 }
-
-/* Show complete diagrams and plots instead of cropping */
-.image-block img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  object-position: center;
-}
-
-/* 3. Increase text sizes */
-
-.research-copy h3,
-.project-copy h3 {
-  font-size: clamp(25px, 2vw, 30px);
-  line-height: 1.3;
-}
-
-.research-copy ul,
-.project-copy ul,
-.experience-entry ul {
-  font-size: 16.5px;
-  line-height: 1.8;
-}
-
-.item-meta {
+.profile-photo { object-fit: cover; object-position: center 30%; }
+.profile-intro { padding: 18px 5px 3px; text-align: center; }
+.profile-intro h1 { font-size: clamp(27px, 2.25vw, 33px); }
+.profile-role {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 4px 11px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-strong);
   font-size: 13px;
 }
-
-.item-affiliation {
-  font-size: 14px;
+.profile-affiliation { margin-top: 9px; font-size: 14px; }
+.profile-sidebar .sidebar-rule {
+  margin: 20px 0 16px;
+  background: linear-gradient(90deg, var(--accent), var(--line) 70%);
+  opacity: .55;
 }
-
-.about-copy {
-  font-size: clamp(18px, 1.45vw, 20px);
-  line-height: 1.8;
+.profile-sidebar .sidebar-section {
+  padding: 0 7px;
 }
-
-.experience-entry p:not(.item-affiliation) {
-  font-size: 16.5px;
-  line-height: 1.8;
+.profile-sidebar .sidebar-section h2 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 13px;
+  color: var(--accent-strong);
+  font-size: 11px;
+  letter-spacing: .15em;
 }
-
-/* 4. Prevent horizontal overflow */
-
-.page-layout,
-.main-content,
-.content-section,
-.research-row,
-.project-row,
-.research-copy,
-.project-copy {
-  min-width: 0;
+.profile-sidebar .sidebar-section h2::before {
+  content: "";
+  display: inline-block;
+  width: 17px;
+  height: 2px;
+  background: var(--accent);
 }
-
-.research-copy,
-.project-copy {
-  overflow-wrap: anywhere;
+.credential-item {
+  padding: 10px 11px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--surface) 68%, transparent);
 }
-
-/* 5. Tablet adjustments */
-
-@media (max-width: 980px) and (min-width: 761px) {
-  .research-row,
-  .project-row {
-    grid-template-columns: minmax(230px, 32%) minmax(0, 1fr);
-    gap: 24px;
-  }
+.credential-item + .credential-item { margin-top: 9px; }
+.credential-degree { font-size: 14px; }
+.credential-place { margin-top: 3px !important; font-size: 13px; }
+.credential-meta { font-size: 11.5px; }
+.recognition-list { padding-left: 18px; }
+.recognition-list li {
+  margin-bottom: 9px;
+  padding-left: 3px;
+  font-size: 12.5px;
+  line-height: 1.55;
 }
-
-/* 6. Mobile layout */
+.contact-details { gap: 8px; }
+.contact-details a {
+  display: block;
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--surface) 68%, transparent);
+  font-size: 12.5px;
+  transition: border-color .15s ease, background .15s ease;
+}
+.contact-details a:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  text-decoration: none;
+}
+.sidebar-footnote {
+  margin: 19px 7px 0;
+  padding-top: 11px;
+  border-top: 1px solid var(--line);
+  text-align: center;
+  font-size: 10px;
+}
 
 @media (max-width: 760px) {
   .profile-sidebar {
-    position: static;
+    position: relative;
+    top: auto;
     max-height: none;
     overflow: visible;
+    padding: 20px 15px 22px;
+    margin-top: 18px;
+    border: 1px solid var(--line);
+    border-radius: 5px;
   }
-
-  .research-row,
-  .project-row {
-    grid-template-columns: 1fr;
-  }
-
-  .image-block {
-    width: 100%;
-    max-width: 100%;
-    aspect-ratio: 16 / 9;
-  }
-
-  .research-copy ul,
-  .project-copy ul,
-  .experience-entry ul {
-    font-size: 16px;
-  }
+  .profile-sidebar::before { inset: 0; border-radius: 5px; }
+  .profile-photo-wrap { width: min(100%, 190px); }
+  .profile-intro { text-align: left; }
+  .profile-sidebar .sidebar-section { padding: 0; }
+  .profile-sidebar .sidebar-rule { display: block; }
+  .credential-item { display: block; width: 100%; }
+  .credential-item + .credential-item { margin-top: 9px !important; }
+  .recognition-list { columns: 1; }
+  .contact-details { display: flex; }
 }
